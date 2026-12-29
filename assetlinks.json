@@ -3,6 +3,6 @@
   "target": {
     "namespace": "android_app",
     "package_name": "com.yongsocial.src",
-    "sha256_cert_fingerprints": ["REPLACE:WITH:YOUR:SHA256:FINGERPRINT"]
+    "sha256_cert_fingerprints": ["B6:0F:13:EA:2F:7B:3A:B6:DB:78:3E:3A:2D:D0:FC:A0:FC:F1:E0:0C:D0:3A:E2:4D:79:6E:77:51:B3:F8:FD:40"]
   }
 }]
