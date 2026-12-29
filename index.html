@@ -1,7 +1,45 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SRC – Strategic Research Community</title>
-<style>body{margin:0;background:#0b0a10;color:#e7e9ea;font:16px/1.6 system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}a{color:#f0467f}main{max-width:480px}h1{margin:0 0 8px}p{color:#9aa0a6}</style></head>
-<body><main><h1>SRC</h1><p>Strategic Research Community, a Yong Social product.<br>A research community for people who understand before they act.</p>
-<p><a href="/privacy-policy/">Privacy policy</a></p>
-<p>Support: <a href="mailto:strategicresearchcommunity@gmail.com">strategicresearchcommunity@gmail.com</a></p></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>A post on SRC</title>
+<meta name="description" content="Strategic Research Community: crypto and finance research, shared by people.">
+<style>
+:root{--bg:#0b0a10;--panel:#14121c;--line:#26222f;--text:#f4f2f8;--mute:#9a95a8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+.card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:32px 26px;text-align:center}
+.mark{font-weight:800;font-size:34px;letter-spacing:1px;background:linear-gradient(135deg,#ff6a3d,#ff2d8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:13px;letter-spacing:.6px;text-transform:uppercase;margin-top:2px}
+h1{font-size:21px;margin:24px 0 8px}
+p{color:var(--mute);margin:0 0 22px}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:0}
+.go{background:linear-gradient(135deg,#ff6a3d,#ff2d8a);color:#fff}
+.soon{margin-top:12px;background:transparent;border:1px solid var(--line);color:var(--mute);font-weight:600;font-size:14.5px}
+small{display:block;color:var(--mute);margin-top:18px;font-size:12.5px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="mark">SRC</div>
+  <div class="sub">Strategic Research Community</div>
+  <h1>Someone shared a post with you</h1>
+  <p>Posts on SRC are read inside the app. If you have SRC installed, open it from here.</p>
+  <a class="btn go" id="open" href="#">Open in SRC</a>
+  <div class="btn soon">Coming soon to Google Play</div>
+  <small>If the button does nothing, SRC isn't installed on this device.</small>
+</main>
+<script>
+(function(){
+  var id=(new URLSearchParams(location.search).get('id')||'').replace(/[^A-Za-z0-9]/g,'');
+  var b=document.getElementById('open');
+  if(!/Android/i.test(navigator.userAgent)||id.length<20){b.style.display='none';return}
+  var web=encodeURIComponent('https://src.yongsocial.com/');
+  b.href='intent://src.yongsocial.com/p/?id='+id+'#Intent;scheme=https;package=com.yongsocial.src;S.browser_fallback_url='+web+';end';
+})();
+</script>
+</body>
+</html>
