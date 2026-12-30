@@ -46,11 +46,12 @@ small{display:block;color:var(--mute);margin-top:18px;font-size:12.5px}
 </main>
 <script>
 (function(){
-  var id=(new URLSearchParams(location.search).get('id')||'').replace(/[^A-Za-z0-9]/g,'');
+  var q=new URLSearchParams(location.search),id=(q.get('id')||'').replace(/[^A-Za-z0-9]/g,''),un=(q.get('u')||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16);
+  if(un){document.querySelector('h1').textContent='@'+un+' shared a post with you';document.title='@'+un+' shared a post on SRC'}
   var b=document.getElementById('open');
   if(!/Android/i.test(navigator.userAgent)||id.length<20){b.style.display='none';return}
   var web=encodeURIComponent('https://src.yongsocial.com/');
-  b.href='intent://src.yongsocial.com/p/?id='+id+'#Intent;scheme=https;package=com.yongsocial.src;S.browser_fallback_url='+web+';end';
+  b.href='intent://src.yongsocial.com/p/?'+(un?'u='+un+'&':'')+'id='+id+'#Intent;scheme=https;package=com.yongsocial.src;S.browser_fallback_url='+web+';end';
 })();
 </script>
 </body>
